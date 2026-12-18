@@ -1,11 +1,23 @@
 # Domain & Hosting Manager
-[![Tests](https://github.com/KhderAhmed/domain-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/KhderAhmed/domain-manager/actions/workflows/tests.yml)
-A multi-tenant domain & hosting management dashboard built with **Laravel 12**, **Vue 3**, and **Inertia.js**.
 
-[![Tests](https://github.com/KhderAhmed/domain-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/KhderAhmed/domain-manager/actions/workflows/tests.yml)
+[![Tests](https://github.com/KhderAhmed/domain-hosting-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/KhderAhmed/domain-hosting-manager/actions/workflows/tests.yml)
 [![Laravel](https://img.shields.io/badge/Laravel-12-red)](https://laravel.com/)
 [![Vue](https://img.shields.io/badge/Vue-3-brightgreen)](https://vuejs.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue)](https://www.docker.com/)
+
+A multi-tenant domain & hosting management dashboard built with **Laravel 12**, **Vue 3**, and **Inertia.js**.
+
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture Highlights](#architecture-highlights)
+- [Testing](#testing)
+- [Running Locally](#running-locally)
+- [Project Structure](#project-structure)
+- [Roadmap](#roadmap)
+- [License](#license)
 
 ---
 
@@ -121,8 +133,6 @@ The project has 45 feature tests covering authorization, ownership isolation, an
 php artisan test
 ```
 
-Coverage areas:
-
 | Test Suite | What it verifies |
 |------------|------------------|
 | `DomainOwnershipTest` | Users cannot view/edit/delete other users' domains |
@@ -134,6 +144,8 @@ Coverage areas:
 | `MonitorAccessTest` | Monitors scoped by domain ownership |
 | `ActivityLogAccessTest` | Users see only their own logs |
 | `MonitorJobsTest` | Jobs write logs on success/failure/timeout |
+
+GitHub Actions runs the test suite on every push and pull request.
 
 ---
 
@@ -148,7 +160,11 @@ docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate:fresh --seed
 ```
 
-Visit http://localhost:8080. Default admin: `admin@gmail.com` / `password`.
+Visit <http://localhost:8080>.
+
+Default admin: `admin@gmail.com` / `password`
+
+> ⚠️ This account is for local development only. Change the credentials before any real deployment.
 
 ### Without Docker
 
